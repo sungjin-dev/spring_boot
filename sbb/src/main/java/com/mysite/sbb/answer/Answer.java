@@ -1,8 +1,10 @@
-package com.mysite.sbb;
+package com.mysite.sbb.answer;
 
 import java.time.LocalDateTime;
 
 import org.springframework.data.annotation.CreatedDate;
+
+import com.mysite.sbb.question.Question;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -21,12 +23,15 @@ public class Answer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;  
 
-    @Column(columnDefinition = "CLOB")
+    @Column(length = 200)
+    private String subject;
+
+    @Column(length = 200)
     private String content;
     
     @CreatedDate
     private LocalDateTime createDate;
-
+    
     @ManyToOne
     private Question question;
     /* , 여러 Answer 객체가 동일한 Question 객체를 참조 */

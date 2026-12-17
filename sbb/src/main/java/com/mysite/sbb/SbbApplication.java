@@ -8,5 +8,5 @@ public class SbbApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(SbbApplication.class, args);
-	}
+	}   // 이건 루트에 있어야함
 }
