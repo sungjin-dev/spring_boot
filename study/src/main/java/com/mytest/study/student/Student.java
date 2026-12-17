@@ -3,6 +3,7 @@ package com.mytest.study.student;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.mytest.study.enrollment.Enrollment;
 import com.mytest.study.subject.Subject;
 
 import jakarta.persistence.CascadeType;
@@ -35,6 +36,11 @@ public class Student {
     private LocalDateTime createDate;
 
     @OneToMany(mappedBy = "student", cascade = CascadeType.REMOVE)
-
-    private List<Subject> subjectList;
+                        /* student는 Enrollment 클래스 내부에 선언된 필드명 */
+    private List<Enrollment> enrollmentList;
 }
+
+
+// - @ManyToOne : 외래 키(FK)를 가지고 있는 쪽
+// - @OneToMany(mappedBy = "...") : 상대 엔터티가 가진 외래 키를 기준으로 관계를 설정하는 쪽
+// - mappedBy : 상대 엔터티의 필드명
