@@ -19,10 +19,11 @@
             </tr>
         </thead>
         <tbody>
-            <c:forEach var="question" items="${questionList}">
+            <c:forEach var="question" items="${questionList}" varStatus="status">
                 <tr>
-                    <!-- <td>${question.id}</td> -->
-                    <td>${question.subject}</td>
+                    <td>
+                        <a href="<c:url value='/question/detail/${question.id}'/>">${question.subject}</a>
+                    </td>
                     <td>${question.content}</td>
                     <td>${question.createDate}</td>
                 </tr>

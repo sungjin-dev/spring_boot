@@ -1,0 +1,13 @@
+textarea {
+    width: 100%; 
+}
+
+input[type=submit] {
+    margin-top: 10px;
+}
+
+.answer-text {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
