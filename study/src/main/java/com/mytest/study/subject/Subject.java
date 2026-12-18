@@ -1,15 +1,17 @@
 package com.mytest.study.subject;
 
 import java.math.BigDecimal;
+import java.util.List;
 
-import com.mytest.study.student.Student;
+import com.mytest.study.enrollment.Enrollment;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -31,8 +33,10 @@ public class Subject {
     private String professor;
 
     @Column
-    private BigDecimal  credit;
+    private BigDecimal credit;
 
-    @ManyToOne
-    private Student student;
+    @OneToMany(mappedBy = "subject",  /* subject는 Enrollment 클래스 내부에 선언된 필드명 */
+    cascade = CascadeType.REMOVE)
+
+    private List<Enrollment> enrollmentList;
 }
