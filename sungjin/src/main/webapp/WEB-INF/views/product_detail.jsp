@@ -1,6 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <!DOCTYPE html>
 <html lang="ko">
@@ -11,18 +10,28 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
 </head>
 <body>
-    <h1>${product.pName}</h1>
-    <p>${product.price}</p>
+    <h1>${product.productName}</h1>
+    <p>가격: ${product.price}</p>
+    <p>설명: ${product.description}</p>
+
+    <a href="${pageContext.request.contextPath}/product/modify/${product.id}">상품 정보 수정</a>
 
     <ul class="list-group">
-            <c:forEach var="product" items="${product.productList}">
-                <li class="list-group-item"><c:out value="${review.content}" /></li>
-            </c:forEach>
-        </ul>
-
+    <c:forEach var="review" items="${product.reviewList}">
+        <li class="list-group-item">
+            <strong><c:out value="${review.subject}" /></strong>
+            <p class="mb-0"><c:out value="${review.content}" /></p>
+        <a href="${pageContext.request.contextPath}/review/modify/${review.id}">리뷰 수정</a>
+        </li>
+    </c:forEach>
+    <c:if test="${empty product.reviewList}">
+        <li class="list-group-item text-muted">등록된 리뷰가 없습니다.</li>
+    </c:if>
+</ul>
     <form action="${pageContext.request.contextPath}/review/create/${product.id}" method="post">
-            <textarea name="content" id="content" rows="15"></textarea>
-            <input type="submit" value="리뷰 등록">
-        </form>
+        <p>제목 : <input name="subject" value="<c:out value='${subject}'/>"></p>
+        <textarea name="content" id="content" rows="15"></textarea>
+        <input type="submit" value="리뷰 등록">
+    </form>
 </body>
 </html>

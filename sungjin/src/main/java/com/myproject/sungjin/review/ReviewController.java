@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import com.myproject.sungjin.product.Product;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @RequestMapping("/review")
 @RequiredArgsConstructor
@@ -20,6 +21,13 @@ public class ReviewController {
     private final ProductService productService;
     private final ReviewService reviewService;
 
+    @GetMapping("/modify/{id}")
+    public String modifyForm(@PathVariable("id") Integer id, Model model) {
+        Review review = this.reviewService.getReview(id);
+        model.addAttribute("review", review);
+        return "review_modify";
+    }
+   
     @PostMapping("/create/{id}")
     public String createReview(Model model, @PathVariable("id") Integer id,
     @RequestParam(value = "subject") String subject,
@@ -29,4 +37,16 @@ public class ReviewController {
         this.reviewService.create(product, subject, content);
         return String.format("redirect:/product/detail/%s", id);
     }
-}
+
+    @PostMapping("/modify/{id}")
+    public String modifyReview(@PathVariable("id") Integer id, 
+                          @RequestParam("subject")String subject,  
+                          @RequestParam("content")String content){
+        Review review = this.reviewService.getReview(id);
+        this.reviewService.modify(review, subject, content);
+        return String.format("redirect:/product/detail/%s", review.getProduct().getId());                  
+    }
+       
+    }
+     
+

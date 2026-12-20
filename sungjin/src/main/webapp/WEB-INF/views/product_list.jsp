@@ -8,6 +8,11 @@
     <title>Document</title>
 </head>
 <body>
+    <form action="${pageContext.request.contextPath}/product/list" method="get">
+        <input type="text" name="keyword" value="${keyword}">
+        <button type="submit">검색</button>
+    </form>
+
     <table>
         <thead>
             <tr>
@@ -20,7 +25,7 @@
             <c:forEach var="product" items="${productList}" varStatus="status">
                 <tr>
                     <td>
-                        <a href="<c:url value='/product/detail/${product.id}'/>">${product.pName}</a>
+                        <a href="<c:url value='/product/detail/${product.id}'/>">${product.productName}</a>
                     </td>
                     <td>${product.price}</td>
                     <td>${product.description}</td>

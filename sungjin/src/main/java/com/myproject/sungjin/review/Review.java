@@ -34,4 +34,6 @@ public class Review {
 
     @ManyToOne
     private Product product;
+
+    // @ManyToOne 필드가 있으면 JPA는 review 테이블에 외래키 컬럼(product_id) 을 만듦
 }

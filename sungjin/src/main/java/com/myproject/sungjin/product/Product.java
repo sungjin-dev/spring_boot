@@ -23,7 +23,7 @@ public class Product {
     private Integer id;
 
     @Column(length = 200)   
-    private String pName;
+    private String productName;
     
     @Column
     private Integer price;
@@ -34,5 +34,4 @@ public class Product {
     @OneToMany(mappedBy = "product", cascade = CascadeType.REMOVE)
     
     private List<Review> reviewList;
-
 }

@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 import com.myproject.sungjin.DataNotFoundException;
+
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
@@ -12,16 +13,26 @@ import lombok.RequiredArgsConstructor;
 public class ProductService {
     private final ProductRepository productRepository;
 
-    public void create(String pName, String price, String description) {
+    public void create(String productName, String price, String description) {
         Product product = new Product();
-        product.setPName(pName);
+        product.setProductName(productName);
         product.setPrice(Integer.parseInt(price));
         product.setDescription(description);
         this.productRepository.save(product);
     }
 
-    public List<Product> getList() {
+    public void modify(Product product, String productName, String price, String description) {
+        product.setProductName(productName);
+        product.setPrice(Integer.parseInt(price));
+        product.setDescription(description);
+        this.productRepository.save(product);
+    }
+
+    public List<Product> getList(String kw) {
+    if (kw == null || kw.isBlank()) {
         return this.productRepository.findAll();
+    }
+    return this.productRepository.findByNameContainingIgnoreCase(kw);
     }
 
     public Product getProduct(Integer id) {
@@ -33,3 +44,5 @@ public class ProductService {
         }
     }
 }
+
+
