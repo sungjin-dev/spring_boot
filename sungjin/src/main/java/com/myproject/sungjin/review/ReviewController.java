@@ -34,6 +34,7 @@ public class ReviewController {
     @RequestParam(value = "content") String content) {
 
         Product product = this.productService.getProduct(id);
+        
         this.reviewService.create(product, subject, content);
         return String.format("redirect:/product/detail/%s", id);
     }

@@ -30,5 +30,6 @@
             </c:forEach>
         </tbody>
     </table>
+    <a href="${pageContext.request.contextPath}/question/create" class="btn btn-primary">질문 등록하기</a>
 </body>
 </html>

@@ -17,6 +17,7 @@ import lombok.RequiredArgsConstructor;
 @Controller
 public class ProductController {
     private final ProductService productService;
+    private final ProductRepository productRepository;
 
     @GetMapping("/create")
     public String form() {
@@ -50,6 +51,11 @@ public class ProductController {
         return "product_modify";
     }
 
+    @GetMapping("/delete/{id}")
+    public String getDelete(@PathVariable("id") Integer id) {
+        return "product_delete";
+    }
+
     @PostMapping("/create")
     public String createProduct(Model model, 
     @RequestParam(value="productName") String productName, 
@@ -69,4 +75,12 @@ public class ProductController {
         this.productService.modify(product, productName, price, description);
         return String.format("redirect:/product/detail/%s", product.getId());                  
     }
+
+    @PostMapping("/delete/{id}")
+    public String deleteProduct(@PathVariable("id") Integer id){
+        this.productRepository.deleteById(id);
+        return String.format("redirect:/product/list");                  
+    }
+
+  
 }

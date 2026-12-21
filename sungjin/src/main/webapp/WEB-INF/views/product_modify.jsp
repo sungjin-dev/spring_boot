@@ -11,7 +11,7 @@
     <h1>상품 정보 수정하기</h1>
     <form action="${pageContext.request.contextPath}/product/modify/${product.id}" method="post">
 
-        <p>상품명 <input name="productName" value="<c:out value='${productName}'/>"> </p> 
+        <p>상품명 <input name="productName" value="<c:out value='${product.productName}'/>" readonly > </p> 
         <p>가격 : <input name="price" value="<c:out value='${price}'/>"></p>
         <p>설명 : <input name="description" value="<c:out value='${description}'/>"></p>
         

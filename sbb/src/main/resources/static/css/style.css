@@ -11,3 +11,21 @@ input[type=submit] {
             overflow-wrap: anywhere;
             word-break: break-word;
         }
+
+#wrap {
+    margin: 15px;
+    padding: 15px;
+}
+
+.answer_table {
+    border: solid 1px;
+    width: 800px;
+}
+
+.answer_table th {
+    width: 200px;
+}
+
+#answer_td {
+    width: 400px;
+}

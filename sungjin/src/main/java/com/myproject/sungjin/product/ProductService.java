@@ -32,7 +32,7 @@ public class ProductService {
     if (kw == null || kw.isBlank()) {
         return this.productRepository.findAll();
     }
-    return this.productRepository.findByNameContainingIgnoreCase(kw);
+    return this.productRepository.findByproductNameContainingIgnoreCase(kw);
     }
 
     public Product getProduct(Integer id) {
