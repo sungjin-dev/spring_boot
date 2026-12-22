@@ -1,11 +1,12 @@
 package com.myproject.sungjin.product;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ProductRepository extends JpaRepository<Product, Integer>{  // Jpa에서 상속을 받아서 메서드를 사용할 수 있게되는 듯함
-    List<Product> findByproductNameContainingIgnoreCase(String kw);
+    Page<Product> findByproductNameContainingIgnoreCase(String kw, Pageable pageable);
+    Page<Product> findAll(Pageable pageable);
 }
 
 

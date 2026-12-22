@@ -1,8 +1,14 @@
 package com.myproject.sungjin.product;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import com.myproject.sungjin.DataNotFoundException;
 
@@ -28,12 +34,16 @@ public class ProductService {
         this.productRepository.save(product);
     }
 
-    public List<Product> getList(String kw) {
-    if (kw == null || kw.isBlank()) {
-        return this.productRepository.findAll();
-    }
-    return this.productRepository.findByproductNameContainingIgnoreCase(kw);
-    }
+    public Page<Product> getList(String kw, int page) {
+        List<Sort.Order> sorts = new ArrayList<>();
+        sorts.add(Sort.Order.desc("price"));
+        Pageable pageable = PageRequest.of(page, 10, Sort.by(sorts));
+
+        if (kw == null || kw.isBlank()) {
+            return this.productRepository.findAll(pageable);
+        }
+        return this.productRepository.findByproductNameContainingIgnoreCase(kw, pageable);
+        }
 
     public Product getProduct(Integer id) {
         Optional<Product> product = this.productRepository.findById(id);

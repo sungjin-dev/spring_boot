@@ -1,7 +1,6 @@
 package com.myproject.sungjin.product;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -24,23 +23,25 @@ public class ProductController {
     private final ProductRepository productRepository;
 
     @GetMapping("/create")
-    public String form(ProductForm productForm) {
+    public String productCreate(ProductForm productForm) {
         return "product_form";
     }
 
     @GetMapping("/list")
     public String list(Model model, 
-        @RequestParam(value = "keyword", defaultValue = "") String kw) {
+        @RequestParam(value = "keyword", defaultValue = "") String kw,
+        @RequestParam(value = "page", defaultValue = "0") int page) {
 
         String keyword = kw.trim();
             
-        List<Product> productList = this.productService.getList(keyword);  // 자동 쿼리 결과를 받음
-        model.addAttribute("productList", productList);
+            Page<Product> paging = this.productService.getList(keyword, page);  // 자동 쿼리 결과를 받음
+        model.addAttribute("paging", paging);
         model.addAttribute("keyword", keyword);  // 화면에서 검색어 유지용
 
         return "product_list";
     }
-  
+                                    /* ReviewForm reviewForm = new ReviewForm();
+                                    model.addAttribute("reviewForm", reviewForm); */
     @GetMapping("/detail/{id}")
     public String detail(Model model, @PathVariable("id") Integer id, ReviewForm reviewForm
 ) {
