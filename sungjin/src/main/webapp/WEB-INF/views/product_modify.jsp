@@ -7,7 +7,9 @@
     <meta charset="UTF-8">
     <title>Document</title>
 </head>
-<body>
+
+<jsp:include page="/WEB-INF/views/layout/header.jsp" />
+
     <h1>상품 정보 수정하기</h1>
     <form action="${pageContext.request.contextPath}/product/modify/${product.id}" method="post">
 

@@ -13,17 +13,17 @@ import lombok.RequiredArgsConstructor;
 public class ProductService {
     private final ProductRepository productRepository;
 
-    public void create(String productName, String price, String description) {
+    public void create(String productName, Integer price, String description) {
         Product product = new Product();
         product.setProductName(productName);
-        product.setPrice(Integer.parseInt(price));
+        product.setPrice(price);
         product.setDescription(description);
         this.productRepository.save(product);
     }
 
-    public void modify(Product product, String productName, String price, String description) {
+    public void modify(Product product, String productName, Integer price, String description) {
         product.setProductName(productName);
-        product.setPrice(Integer.parseInt(price));
+        product.setPrice(price);
         product.setDescription(description);
         this.productRepository.save(product);
     }
