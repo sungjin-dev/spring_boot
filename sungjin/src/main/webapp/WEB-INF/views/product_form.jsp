@@ -20,7 +20,7 @@
 
         <form:form modelAttribute="productForm"  method="post">
             <jsp:include page="/WEB-INF/views/form_errors.jsp">
-                <jsp:param name="formName" value="productForm" />
+                <jsp:param name="forName" value="productForm" />
             </jsp:include>
         
             <div class="mb-3">

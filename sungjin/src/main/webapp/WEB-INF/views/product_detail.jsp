@@ -2,16 +2,6 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <title>Document</title>
-    <link href="/css/index.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-</head>
-
 <jsp:include page="/WEB-INF/views/layout/header.jsp" />
   <div id="wrap">
     <h1>${product.productName}</h1>
@@ -39,7 +29,7 @@
     <div class="mb-3">
         <form:form action="${pageContext.request.contextPath}/review/create/${product.id}" modelAttribute="reviewForm" method="post">
         <jsp:include page="/WEB-INF/views/form_errors.jsp">
-            <jsp:param name="formName" value="reviewForm" />
+            <jsp:param name="forName" value="reviewForm" />
         </jsp:include>
         
         <label for="exampleFormControlInput1" class="form-label">제목</label>

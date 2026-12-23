@@ -6,8 +6,7 @@
     <div class="alert alert-danger" role="alert">
         <c:forEach var="err" items="${errors.allErrors}">
             <div>
-                <!-- <spring:message message="${err}" /> -->
-                <div>${err.defaultMessage}</div>
+                <spring:message message="${err}" />
             </div>
         </c:forEach>
     </div>
