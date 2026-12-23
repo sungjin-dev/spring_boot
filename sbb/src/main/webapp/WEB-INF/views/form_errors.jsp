@@ -7,20 +7,11 @@
     <div class="alert alert-danger" role="alert">
         <c:forEach var="err" items="${errors.allErrors}">
             <div>
-                <!-- <spring:message message="${err}" /> -->
-                <div>${err.defaultMessage}</div>
+                <spring:message message="${err}" />
+                
+                <!-- <div>${err.defaultMessage}</div> -->
             </div>
         </c:forEach>
     </div>
 </spring:hasBindErrors>
 
-<!-- <c:set var="errors" value="${requestScope.errors}" />
-<c:if test="${not empty errors and errors.hasErrors()}">
-    <div class="alert alert-danger" role="alert">
-        <c:forEach var="err" items="${errors.allErrors}">
-            <div>
-                <spring:message message="${err}" />
-            </div>
-        </c:forEach>
-    </div>
-</c:if> -->

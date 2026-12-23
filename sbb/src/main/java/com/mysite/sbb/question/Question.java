@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.mysite.sbb.answer.Answer;
+import com.mysite.sbb.user.SiteUser;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -11,6 +12,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
@@ -34,6 +36,9 @@ public class Question {
     @OneToMany(mappedBy = "question", cascade = CascadeType.REMOVE)
     /* question은 Answer 클래스에 선언된 필드명 (Java 객체의 필드명)*/
     private List<Answer> answerList;  /* DB 데이터를 Java 객체 형태로 다루기 위해서 */
+
+    @ManyToOne
+    private SiteUser author;
 }
 
 // @Id	해당 필드를 기본키(PK)로 지정

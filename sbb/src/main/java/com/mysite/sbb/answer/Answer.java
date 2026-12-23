@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import org.springframework.data.annotation.CreatedDate;
 
 import com.mysite.sbb.question.Question;
+import com.mysite.sbb.user.SiteUser;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -24,9 +25,6 @@ public class Answer {
     private Integer id;  
 
     @Column(length = 200)
-    private String subject;
-
-    @Column(length = 200)
     private String content;
     
     @CreatedDate
@@ -35,4 +33,7 @@ public class Answer {
     @ManyToOne
     private Question question;
     /* , 여러 Answer 객체가 동일한 Question 객체를 참조 */
+
+    @ManyToOne
+    private SiteUser author;
 }
