@@ -20,16 +20,16 @@ class SungjinApplicationTests {
 	// @Autowired
 	// private ReviewRepository reviewRepository;
 
-	@Test
-	@Commit
-	void contextLoads() {
-		for (int i = 1; i<=300; i++) {
-			String productName = String.format("테스트 데이터입니다: [%03d]", i);
-			Integer price = 10000;
-			String description = "내용무";
-			this.productService.create(productName,price,description);
-		}
-	}
+	// @Test
+	// @Commit
+	// void contextLoads() {
+	// 	for (int i = 1; i<=300; i++) {
+	// 		String productName = String.format("테스트 데이터입니다: [%03d]", i);
+	// 		Integer price = 10000;
+	// 		String description = "내용무";
+	// 		this.productService.create(productName,price,description);
+	// 	}
+	// }
 	
 
 		

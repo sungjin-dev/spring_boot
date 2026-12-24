@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import org.springframework.data.annotation.CreatedDate;
 
 import com.myproject.sungjin.product.Product;
+import com.myproject.sungjin.user.SiteUser;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -23,9 +24,6 @@ public class Review {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-     @Column(length = 200)
-    private String subject;
-
     @Column(length = 200)
     private String content;
 
@@ -34,6 +32,11 @@ public class Review {
 
     @ManyToOne
     private Product product;
+
+    @ManyToOne
+    private SiteUser author;
+
+    private LocalDateTime modifyDate;
 
     // @ManyToOne 필드가 있으면 JPA는 review 테이블에 외래키 컬럼(product_id) 을 만듦
 }

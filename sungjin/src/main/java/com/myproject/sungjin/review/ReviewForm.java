@@ -13,10 +13,6 @@ public class ReviewForm {
 
     @NotEmpty(message = "제목은 반드시 입력해주세요.")
     @Size(max=200)
-    private String subject;
-
-    @NotEmpty(message = "제목은 반드시 입력해주세요.")
-    @Size(max=200)
     private String content;
 
     private LocalDateTime createDate;

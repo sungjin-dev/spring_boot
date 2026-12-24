@@ -1,5 +1,6 @@
 package com.myproject.sungjin.product;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -11,6 +12,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import com.myproject.sungjin.DataNotFoundException;
+import com.myproject.sungjin.user.SiteUser;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,11 +21,13 @@ import lombok.RequiredArgsConstructor;
 public class ProductService {
     private final ProductRepository productRepository;
 
-    public void create(String productName, Integer price, String description) {
+    public void create(String productName, Integer price, String description, SiteUser user) {
         Product product = new Product();
         product.setProductName(productName);
         product.setPrice(price);
         product.setDescription(description);
+        product.setCreateDate(LocalDateTime.now());
+        product.setAuthor(user);
         this.productRepository.save(product);
     }
 
@@ -31,6 +35,7 @@ public class ProductService {
         product.setProductName(productName);
         product.setPrice(price);
         product.setDescription(description);
+        product.setCreateDate(LocalDateTime.now());
         this.productRepository.save(product);
     }
 
@@ -52,6 +57,10 @@ public class ProductService {
         } else {
             throw new DataNotFoundException("product not found");
         }
+    }
+
+    public void delete(Product product){
+        this.productRepository.delete(product);
     }
 }
 

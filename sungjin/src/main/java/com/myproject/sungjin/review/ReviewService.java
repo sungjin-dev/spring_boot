@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.myproject.sungjin.DataNotFoundException;
 import com.myproject.sungjin.product.Product;
+import com.myproject.sungjin.user.SiteUser;
 
 import lombok.RequiredArgsConstructor;
 
@@ -15,18 +16,18 @@ import lombok.RequiredArgsConstructor;
 public class ReviewService {
     private final ReviewRepository reviewRepository;
 
-    public void create(Product product, String subject, String content) {
+    public void create(Product product, String content, SiteUser author) {
         Review review = new Review();
-        review.setSubject(subject);
         review.setContent(content);
         review.setCreateDate(LocalDateTime.now());
         review.setProduct(product);
+        review.setAuthor(author);
         this.reviewRepository.save(review);
     }
 
-    public void modify(Review review, String subject, String content) {
-        review.setSubject(subject);
+    public void modify(Review review, String content) {
         review.setContent(content);
+        review.setCreateDate(LocalDateTime.now());
         this.reviewRepository.save(review);
     }
 
@@ -37,6 +38,9 @@ public class ReviewService {
         } else {
             throw new DataNotFoundException("review not found");
         }
+    }
+    public void delete(Review review) {
+        this.reviewRepository.delete(review);
     }
 }
 

@@ -3,16 +3,6 @@
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <title>상품 등록</title>
-    <link href="/css/index.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-</head>
-
     <jsp:include page="/WEB-INF/views/layout/header.jsp" />
 
     <div class = "container">
@@ -39,6 +29,5 @@
             <input type="submit" value="저장하기" class="btn btn-primary my-2">
         </form:form>
     </div>
-        <jsp:include page="/WEB-INF/views/layout/footer.jsp" />
-</body>
-</html>
+
+<%@ include file="layout/footer.jsp" %>

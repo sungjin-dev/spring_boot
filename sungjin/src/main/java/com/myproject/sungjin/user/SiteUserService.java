@@ -1,7 +1,11 @@
 package com.myproject.sungjin.user;
 
+import java.util.Optional;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import com.myproject.sungjin.DataNotFoundException;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,6 +23,15 @@ public class SiteUserService {
         siteUser.setPassword(passwordEncoder.encode(password));
         this.siteUserRepository.save(siteUser);
         return siteUser;
+    }
+
+    public SiteUser getUser(String username) {
+        Optional<SiteUser> siteUser = this.siteUserRepository.findByUsername(username);
+        if (siteUser.isPresent()) {
+            return siteUser.get();
+        } else {
+            throw new DataNotFoundException("siteuser not found");
+        }
     }
 
 }

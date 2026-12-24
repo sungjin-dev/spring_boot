@@ -5,25 +5,42 @@
 <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 
 
-    <jsp:include page="/WEB-INF/views/layout/header.jsp" />
+<jsp:include page="/WEB-INF/views/layout/header.jsp" />
 
-   
+<div class="container my-3">
+
     <div class="p-3 text-primary-emphasis bg-primary-subtle border border-primary-subtle rounded-3">
-        <h2 class="border-bottom py-2"><c:out value="${question.subject}" /></h2>
-    </div>
+        <h2 class="border-bottom py-2"><c:out value="${question.subject}" /></h2></div>
+
     <div class="card my-3">
         <div class="card-body">
-            <div class="card-text" style="white-space: pre-line;"><c:out value="${question.content}" /></div>
+            <div class="card-text" style="white-space: pre-line;">
+                <c:out value="${question.content}" /></div>
             
-            <div class="mb-2">
-                <c:if test="${question.author != null}">
-                    <c:out value="${question.author.username}" /></div>
-                </c:if>
-
-            <div class="card-text" style="white-space: pre-line;"><c:out value="${question.createDate}" /></div>   
-             
-    <div id="wrap">
-
+            <div class="d-flex justify-content-end">       
+                <c:if test="${question.modifyDate != null}">
+                    <div class="badge bg-light text-dark p-2 text-start mx-3">
+                        <div class="mb-2">modified at</div>      
+                        <div><c:out value="${question.modifyDate}" /></div>
+            </div>
+            </c:if>    
+            <div class="badge bg-light text-dark p-2 text-start">
+                <div class="mb-2">
+                    <c:if test="${question.author != null}"><c:out value="${question.author.username}"/></c:if>
+                </div>
+                <div>${question.createDate}</div>
+            </div>
+        </div>
+        <div class="my-3">
+            <c:if test="${pageContext.request.userPrincipal != null and question.author != null 
+                and pageContext.request.userPrincipal.name == question.author.username}">
+                <a href="${ctx}/question/modify/${question.id}" class="btn btn-sm btn-outline-secondary">
+                    수정</a>
+                    <a href="javascript:void(0);" data-uri="${ctx}/question/delete/${question.id}" class="delete btn btn-sm btn-outline-secondary">삭제</a>
+            </c:if>
+            </div>         
+        </div>
+    </div>
         <h5><c:out value="${fn:length(question.answerList)}" />개의 답변이 있습니다. </h5>
 
         <div>
@@ -35,6 +52,13 @@
                         <c:out value="${answer.content}" />
                      </div> 
                      <div class="d-flex justify-content-end">
+                        
+                        <c:if test="${answer.modifyDate != null}">
+                            <div class="badge bg-light text-dark p-2 text-start mx-3">
+                                <div class="mb-2">modified at</div>
+                                <div>${answer.modifyDate}</div>
+                            </div>
+                        </c:if>
                         <div class="badge bg-light text-dark p-2 text-start">
                             <div class="mb-2">
                                 <c:if test="${answer.author != null}">
@@ -43,7 +67,16 @@
                             </div>
                             <div>${answer.createDate}</div>
                         </div>
-                     </div>  
+                     </div> 
+                     <div class="my-3">
+                        <c:if test="${pageContext.request.userPrincipal != null and answer.author != null
+                                                and
+                                    pageContext.request.userPrincipal.name == 
+                                    answer.author.username}">
+                                        <a href="${ctx}/answer/modify/${answer.id}" class="btn btn-sm btn-outline-secondary">수정</a>
+                                        <a href="javascript:void(0);" data-uri="${ctx}/answer/delete/${answer.id}" class="delete btn btn-sm btn-outline-secondary">삭제</a>
+                        </c:if>      
+                     </div> 
                 </div>
             </div>
         </c:forEach>
@@ -63,5 +96,19 @@
                 <input type="submit" value="답변 등록" class="btn btn-primary  my-2">
              </form:form>
         </div>
+     </div>
    </div>
+    <!-- 자바스크립트 삽입 -->
+   
+    <script type='text/javascript'>
+    const delete_elements = document.getElementsByClassName("delete");
+    Array.from(delete_elements).forEach(function(element) {
+    element.addEventListener('click', function() {
+        if (confirm("정말로 삭제하시겠습니끼?")) {
+            location.href = this.dataset.uri;
+        };
+    })
+    });
+    </script>
+
    <jsp:include page="/WEB-INF/views/layout/footer.jsp" />

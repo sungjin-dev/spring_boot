@@ -3,16 +3,6 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <title>Document</title>
-    <link href="/css/index.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-</head>
-
 <jsp:include page="/WEB-INF/views/layout/header.jsp" />
     <c:set var="ctx" value="${pageContext.request.contextPath}" />
 
@@ -22,32 +12,37 @@
         <input type="text" name="keyword" value="${keyword}">
         <button type="submit">검색</button>
     </form>
-    
 
     <table id="tb_list" class="table table-dark table-striped">
         <thead>
-            <tr>
+            <tr class="text-center">
                 <th>번호</th>
-                <th>상품명</th>
+                <th style="width:50%">상품명</th>
                 <th>가격(원)</th>
                 <th>설명</th>
+                <th>글쓴이</th>
+                <th>작성일시</th>
             </tr>
         </thead>
         <tbody>
             <c:forEach var="product" items="${paging.content}" varStatus="loop">
-                <tr>
+                <tr class="text-center">
                     <!-- <td>${loop.count}</td> -->
                      <td>${paging.totalElements - (paging.number*paging.size) - loop.index}</td>
 
-                    <td>
+                    <td class="text-start">
                         <a href="${ctx}/product/detail/${product.id}"><c:out value ="${product.productName}" /></a>
-                        <c:if test="${fn:length(question.answerList) > 0}">
-                            <span class="text-danger small ms-2">${fn:length(question.answerList)}
+                        <c:if test="${fn:length(product.reviewList) > 0}">
+                            <span class="text-danger small ms-2">${fn:length(product.reviewList)}
                             </span>
                         </c:if>
                     </td>
                     <td>${product.price}</td>
                     <td>${product.description}</td>
+                    <td><c:if test="${product.author != null}">
+                        <c:out value="${product.author.username}" />
+                    </c:if></td>
+                    <td>${product.createDate}</td>
                 </tr>
             </c:forEach>
         </tbody>
@@ -78,5 +73,3 @@
      <a href="${ctx}/product/create" class="btn btn-primary">상품 추가하기</a>
     </div>
     <%@ include file="layout/footer.jsp" %>
-</body>
-</html>

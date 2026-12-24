@@ -39,6 +39,8 @@ public class Question {
 
     @ManyToOne
     private SiteUser author;
+
+    private LocalDateTime modifyDate;
 }
 
 // @Id	해당 필드를 기본키(PK)로 지정

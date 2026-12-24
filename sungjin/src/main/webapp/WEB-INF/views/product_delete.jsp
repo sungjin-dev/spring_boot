@@ -12,5 +12,3 @@
     <form action="${pageContext.request.contextPath}/product/delete/${product.id}" method="post">
         <p><button type="submit">삭제하기</button></p>
     </form>
-</body>
-</html>
