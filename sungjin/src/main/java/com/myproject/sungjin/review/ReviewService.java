@@ -27,7 +27,7 @@ public class ReviewService {
 
     public void modify(Review review, String content) {
         review.setContent(content);
-        review.setCreateDate(LocalDateTime.now());
+        review.setModifyDate(LocalDateTime.now());
         this.reviewRepository.save(review);
     }
 

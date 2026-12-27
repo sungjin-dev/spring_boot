@@ -32,7 +32,7 @@ public class SiteUserController {
             bindingResult.rejectValue("password2", "passwordInCorrect","2개의 패스워드가 일치하지 않습니다.");
             return "signup_form";
         }
-
+        
         try {
             siteUserService.create(siteUserCreateForm.getUsername(), siteUserCreateForm.getEmail(), siteUserCreateForm.getPassword1());
         } catch (DataIntegrityViolationException e) {

@@ -1,6 +1,4 @@
 package com.mytest.study;
-
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.Test;
@@ -13,8 +11,6 @@ import com.mytest.study.student.Student;
 import com.mytest.study.student.StudentRepository;
 import com.mytest.study.subject.Subject;
 import com.mytest.study.subject.SubjectRepository;
-
-import jakarta.transaction.Transactional;
 
 @SpringBootTest
 class StudyApplicationTests {

@@ -1,13 +1,13 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>s
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 
 <jsp:include page="/WEB-INF/views/layout/header.jsp" />
 
 <div class="container">
     <h5 class="my-3 border-bottom pb-2">리뷰 수정</h5>
-    <form:form modelAttribte="reviewForm" method="post">
+    <form:form modelAttribute="reviewForm" method="post">
         <jsp:include page="/WEB-INF/views/form_errors.jsp">
             <jsp:param name="forName" value="siteUserCreateForm" />
         </jsp:include>

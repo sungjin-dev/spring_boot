@@ -41,16 +41,15 @@
         <li class="list-group-item">
         
         <div class="card-text" style="white-space:pre-line;"><c:out value="${review.content}" /></div>
-
+            
         <div class="d-flex justify-content-end">
 
             <c:if test="${review.modifyDate != null}">
                 <div class="badge bg-light text-dark p-2 text-start mx-3">
                     <div class="mb-2">modified at</div>
+                    <div><c:out value ="${review.modifyDate}" /></div>
                 </div>
-                <div>${review.modifyDate}</div>
             </c:if>
-
             <div class="badge bg-light text-dark p-2 text-start">
                 <div class="mb-2">
                     <c:if test="${review.author != null}">
@@ -78,23 +77,22 @@
 
     <!-- 리뷰 작성 -->
     <div class="mb-3">
-        <form:form action="${pageContext.request.contextPath}/review/create/${product.id}" modelAttribute="reviewForm" method="post">
+    <form:form action="${pageContext.request.contextPath}/review/create/${product.id}"
+               modelAttribute="reviewForm" method="post">
         <jsp:include page="/WEB-INF/views/form_errors.jsp">
             <jsp:param name="forName" value="reviewForm" />
         </jsp:include>
-            <sec:authorize access="isAnonymous()">
-                <fomr:textarea path="content" disabled="true" cssClass="form-control" rows="10" />
-            </sec:authorize>
-            <sec:authorize access="isAuthenticated()">
-                <fomr:textarea path="content" cssClass="form-control" rows="10" />
-            </sec:authorize>
-    <div class="mb-3">
-        <label for="exampleFormControlTextarea1" class="form-label">리뷰 등록</label>
-         <textarea name="content" class="form-control" id="exampleFormControlTextarea1" rows="5"></textarea>
-         <input type="submit" value="리뷰 등록" class="btn btn-primary">
-        </form:form>
-    </div>
-  </div>
+
+        <label for="content" class="form-label">리뷰 등록</label>
+        <sec:authorize access="isAnonymous()">
+            <form:textarea path="content" disabled="true" cssClass="form-control" rows="5" />
+        </sec:authorize>
+        <sec:authorize access="isAuthenticated()">
+            <form:textarea path="content" cssClass="form-control" rows="5" />
+            <input type="submit" value="리뷰 등록" class="btn btn-primary">
+        </sec:authorize>
+    </form:form>
+</div>
   <!-- 자바스크립트 넣기 -->
    <script type='text/javascript'>
     const delete_elements = document.getElementsByClassName("delete");

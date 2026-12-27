@@ -22,11 +22,13 @@
                     <div class="badge bg-light text-dark p-2 text-start mx-3">
                         <div class="mb-2">modified at</div>      
                         <div><c:out value="${question.modifyDate}" /></div>
-            </div>
-            </c:if>    
+                    </div>
+                </c:if>    
             <div class="badge bg-light text-dark p-2 text-start">
                 <div class="mb-2">
-                    <c:if test="${question.author != null}"><c:out value="${question.author.username}"/></c:if>
+                    <c:if test="${question.author != null}">
+                        <c:out value="${question.author.username}"/>
+                    </c:if>
                 </div>
                 <div>${question.createDate}</div>
             </div>

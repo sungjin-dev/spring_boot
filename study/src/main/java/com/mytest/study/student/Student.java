@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import com.mytest.study.enrollment.Enrollment;
-import com.mytest.study.subject.Subject;
+import com.mytest.study.user.SiteUser;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -12,6 +12,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
@@ -24,11 +25,11 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column
-    private Integer studentNo;
+    @Column(length = 500)
+    private String studentNo;
 
     @Column(length = 200)
-    private String name;
+    private String studentName;
 
     @Column(length = 200)
     private String department;
@@ -38,6 +39,11 @@ public class Student {
     @OneToMany(mappedBy = "student", cascade = CascadeType.REMOVE)
                         /* student는 Enrollment 클래스 내부에 선언된 필드명 */
     private List<Enrollment> enrollmentList;
+
+    @ManyToOne
+    private SiteUser author;
+
+    private LocalDateTime modifyDate;
 }
 
 

@@ -3,12 +3,11 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 
-<jsp:include page="/WEB-INF/views/layout/header.jsp" />
-    <c:set var="ctx" value="${pageContext.request.contextPath}" />
+<%@ include file="layout/header.jsp" %>
 
     <div class="search">
      
-    <form action="${pageContext.request.contextPath}/product/list" method="get" id="bt_search">
+    <form action="${ctx}/product/list" method="get" id="bt_search">
         <input type="text" name="keyword" value="${keyword}">
         <button type="submit">검색</button>
     </form>
