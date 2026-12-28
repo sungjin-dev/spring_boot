@@ -5,12 +5,19 @@
 <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 
 <jsp:include page="/WEB-INF/views/layout/header.jsp" />
-  <div id="wrap">
+  <div class="container my-3">
+    
     <h2 class="border-bottom py-2"><c:out value="${product.productName}"/></h2>
     <p>가격: ${product.price}</p>
     <p>설명: ${product.description}</p>
     
     <div class="d-flex justify-content-end">
+            <c:if test="${product.modifyDate != null}">
+                <div class="badge bg-light text-dark p-2 text-start mx-3">
+                    <div class="mb-2">modified at</div>
+                    <div>${commonUtil.format(product.modifyDate)}</div>
+                </div>
+            </c:if>
             <div class="badge bg-light text-dark p-2 text-start">
                 <div class="mb-2">
                     <c:if test="${product.author != null}">
@@ -38,7 +45,7 @@
     <!-- 답변 개수 -->
      <h5 class="border-bottom my-3 py-2">${fn:length(product.reviewList)}개의 리뷰 </h5>
     <c:if test="${empty product.reviewList}">
-        <li class="list-group-item text-muted">등록된 리뷰가 없습니다.</li>
+        <p class="list-group-item text-muted">등록된 리뷰가 없습니다.</p>
     </c:if>
 
     <ul class="list-group">
@@ -82,9 +89,7 @@
         
         </li>
     </c:forEach>
-    
 </ul>
-    </form>
 
     <!-- 리뷰 작성 -->
     <div class="mb-3">

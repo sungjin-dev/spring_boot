@@ -4,7 +4,6 @@ import java.security.Principal;
 
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -110,7 +109,7 @@ public class QuestionController {
             }
             this.questionService.modify(question, questionForm.getSubject(), questionForm.getContent());
 
-            return String.format("redirect:/question/detail/%S", id);
+            return String.format("redirect:/question/detail/%s", id);
         }
         
     @PreAuthorize("isAuthenticated()")    

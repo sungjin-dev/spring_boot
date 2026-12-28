@@ -8,7 +8,6 @@
 <head>
     <meta charset="UTF-8">
     <title>head</title>
-     <link href="/css/index.css" rel="stylesheet">
 </head>
 <body>
      <!-- 네비게이션바 -->

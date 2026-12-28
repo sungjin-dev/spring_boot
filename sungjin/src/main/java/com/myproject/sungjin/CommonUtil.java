@@ -19,7 +19,7 @@ public class CommonUtil {
     }
 
     // 마크다운 텍스트를 HTML로 변환
-    public String markdonw(String markdown) {
+    public String markdown(String markdown) {
         Parser parser = Parser.builder().build();
         Node document = parser.parse(markdown);
         HtmlRenderer renderer = HtmlRenderer.builder().build();

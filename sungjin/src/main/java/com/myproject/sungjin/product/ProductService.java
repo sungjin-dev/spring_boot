@@ -35,19 +35,16 @@ public class ProductService {
         product.setProductName(productName);
         product.setPrice(price);
         product.setDescription(description);
-        product.setCreateDate(LocalDateTime.now());
+        product.setModifyDate(LocalDateTime.now());
         this.productRepository.save(product);
     }
 
-    public Page<Product> getList(String kw, int page) {
+    public Page<Product> getList(int page, String kw) {
         List<Sort.Order> sorts = new ArrayList<>();
-        sorts.add(Sort.Order.desc("price"));
+        sorts.add(Sort.Order.desc("createDate").nullsLast());
         Pageable pageable = PageRequest.of(page, 10, Sort.by(sorts));
 
-        if (kw == null || kw.isBlank()) {
-            return this.productRepository.findAll(pageable);
-        }
-        return this.productRepository.findByproductNameContainingIgnoreCase(kw, pageable);
+        return this.productRepository.findAllByKeyword(kw, pageable);
         }
 
     public Product getProduct(Integer id) {

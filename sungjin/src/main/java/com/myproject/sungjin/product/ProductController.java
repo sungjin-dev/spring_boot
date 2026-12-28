@@ -37,12 +37,12 @@ public class ProductController {
 
     @GetMapping("/list")
     public String list(Model model, 
-        @RequestParam(value = "kw", defaultValue = "") String kw,
-        @RequestParam(value = "page", defaultValue = "0") int page) {
+        @RequestParam(value = "page", defaultValue = "0") int page,
+        @RequestParam(value = "kw", defaultValue = "") String kw) {
 
-            Page<Product> paging = this.productService.getList(kw, page);  // 자동 쿼리 결과를 받음
+        Page<Product> paging = this.productService.getList(page, kw);  // 자동 쿼리 결과를 받음
         model.addAttribute("paging", paging);
-        model.addAttribute("keyword", kw);  // 화면에서 검색어 유지용
+        model.addAttribute("kw", kw);  // 화면에서 검색어 유지용
 
         return "product_list";
     }
