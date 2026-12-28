@@ -37,14 +37,12 @@ public class ProductController {
 
     @GetMapping("/list")
     public String list(Model model, 
-        @RequestParam(value = "keyword", defaultValue = "") String kw,
+        @RequestParam(value = "kw", defaultValue = "") String kw,
         @RequestParam(value = "page", defaultValue = "0") int page) {
 
-        String keyword = kw.trim();
-            
-            Page<Product> paging = this.productService.getList(keyword, page);  // 자동 쿼리 결과를 받음
+            Page<Product> paging = this.productService.getList(kw, page);  // 자동 쿼리 결과를 받음
         model.addAttribute("paging", paging);
-        model.addAttribute("keyword", keyword);  // 화면에서 검색어 유지용
+        model.addAttribute("keyword", kw);  // 화면에서 검색어 유지용
 
         return "product_list";
     }
@@ -112,4 +110,13 @@ public class ProductController {
         this.productService.modify(product, productForm.getProductName(), productForm.getPrice(), productForm.getDescription());
         return String.format("redirect:/product/detail/%s", id);                  
     }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/vote/{id}")
+    public String voteProduct(Principal principal, @PathVariable("id") Integer id) {
+        Product product = this.productService.getProduct(id);
+        SiteUser siteUser = this.siteUserService.getUser(principal.getName());
+        this.productService.vote(product, siteUser);
+        return String.format("redirect:/product/detail/%s", id);
+    } 
 }

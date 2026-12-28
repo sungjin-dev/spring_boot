@@ -62,6 +62,11 @@ public class ProductService {
     public void delete(Product product){
         this.productRepository.delete(product);
     }
+
+    public void vote(Product product, SiteUser siteUser) {
+        product.getVoter().add(siteUser);
+        this.productRepository.save(product);
+    }
 }
 
 

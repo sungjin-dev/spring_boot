@@ -1,4 +1,4 @@
-package com.mysite.sbb.user;
+package com.mysite.sbb;
 
 
 import org.springframework.context.annotation.Bean;

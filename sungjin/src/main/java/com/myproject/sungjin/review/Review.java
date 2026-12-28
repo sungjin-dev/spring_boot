@@ -1,6 +1,7 @@
 package com.myproject.sungjin.review;
 
 import java.time.LocalDateTime;
+import java.util.Set;
 
 import org.springframework.data.annotation.CreatedDate;
 
@@ -12,6 +13,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import lombok.Getter;
 import lombok.Setter;
@@ -38,5 +40,6 @@ public class Review {
 
     private LocalDateTime modifyDate;
 
-    // @ManyToOne 필드가 있으면 JPA는 review 테이블에 외래키 컬럼(product_id) 을 만듦
+    @ManyToMany
+    Set<SiteUser> voter;
 }

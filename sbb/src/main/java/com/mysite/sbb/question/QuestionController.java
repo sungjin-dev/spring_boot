@@ -39,10 +39,13 @@ public class QuestionController {
     //@RequestParam이 변수에 직접 값을 넣는 것이 아니라, Spring MVC가 요청 파라미터를 읽고 타입 변환한 
     // 다음 메서드의 매개변수로 전달하는 구조
     @GetMapping("/list")
-    public String list(Model model, @RequestParam(value="page", defaultValue = "0") int page) {
+    public String list(Model model, 
+        @RequestParam(value="page", defaultValue = "0") int page, 
+        @RequestParam(value="kw", defaultValue = "") String kw) {
     
-        Page<Question> paging = this.questionService.getList(page);
+        Page<Question> paging = this.questionService.getList(page, kw);
         model.addAttribute("paging", paging);
+        model.addAttribute("kw", kw);
         return "question_list";
     }
 
@@ -109,6 +112,13 @@ public class QuestionController {
 
             return String.format("redirect:/question/detail/%S", id);
         }
-
-
+        
+    @PreAuthorize("isAuthenticated()")    
+    @GetMapping("/vote/{id}")
+    public String questionVote(Principal principal, @PathVariable("id") Integer id) {
+        Question question = this.questionService.getQuestion(id);
+        SiteUser siteUser = this.siteUserService.getUser(principal.getName());
+        this.questionService.vote(question, siteUser);
+        return String.format("redirect:/question/detail/%s", id);
+    }    
 }

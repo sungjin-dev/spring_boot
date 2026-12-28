@@ -17,12 +17,17 @@
                         <c:out value="${product.author.username}" />
                     </c:if>
                 </div>
-                <div>${product.createDate}</div> 
+                <div>${commonUtil.format(product.createDate)}</div> 
         </div>
         
     </div>
 
     <div class="my-3">
+
+        <a href="javascript:void(0);" class="recommend btn btn-sm btn-outline-secondary" data-uri="${ctx}/product/vote/${product.id}">
+            추천<span class="badge rounded-pill bg-success">${fn:length(product.voter)}</span>
+        </a>
+
         <c:if test="${pageContext.request.userPrincipal !=null and product.author != null
                         and pageContext.request.userPrincipal.name == product.author.username}">
             <a href="${ctx}/product/modify/${product.id}" class="btn btn-sm btn-outline-secondary">상품 수정</a>
@@ -38,16 +43,17 @@
 
     <ul class="list-group">
     <c:forEach var="review" items="${product.reviewList}">
+        <a id="review_${review.id}"></a>
         <li class="list-group-item">
         
-        <div class="card-text" style="white-space:pre-line;"><c:out value="${review.content}" /></div>
+        <div class="card-text">${commonUtil.markdown(review.content)}</div>
             
         <div class="d-flex justify-content-end">
 
             <c:if test="${review.modifyDate != null}">
                 <div class="badge bg-light text-dark p-2 text-start mx-3">
                     <div class="mb-2">modified at</div>
-                    <div><c:out value ="${review.modifyDate}" /></div>
+                    <div>${commonUtil.format(review.modifyDate)}</div>
                 </div>
             </c:if>
             <div class="badge bg-light text-dark p-2 text-start">
@@ -56,11 +62,16 @@
                         <c:out value="${review.author.username}" />
                     </c:if>
                 </div>
-                <div>${review.createDate}</div>
+                <div>${commonUtil.format(review.createDate)}</div>
             </div>
         </div>    
 
         <div class="my-3">
+
+            <a href="javascript:void(0);" class="recommend btn btn-sm btn-outline-secondary" data-uri="${ctx}/review/vote/${review.id}">
+                추천<span class="badge rounded-pill bg-success">${fn:length(review.voter)}</span>
+            </a>
+
             <c:if test="${pageContext.request.userPrincipal != null and review.author != null
                         and 
                     pageContext.request.userPrincipal.name == review.author.username}">
@@ -99,6 +110,14 @@
     Array.from(delete_elements).forEach(function(element) {
         element.addEventListener('click', function() {
             if (confirm("정말 삭제하시겠습니까?")) {
+                location.href = this.dataset.uri;
+            };    
+        });
+    });
+    const recommend_elements = document.getElementsByClassName("recommend");
+    Array.from(recommend_elements).forEach(function(element) {
+        element.addEventListener('click', function() {
+            if (confirm("정말 추천하시겠습니까?")) {
                 location.href = this.dataset.uri;
             };    
         });

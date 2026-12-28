@@ -4,7 +4,7 @@
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 
-<jsp:include page="/WEB-INF/views/layout/header.jsp" />
+<%@ include file="layout/header.jsp" %>
 
 <div class="container my-3">
     <form action="${ctx}/user/login" method="post">
@@ -25,6 +25,4 @@
         <button type="submit" class="btn btn-primary">로그인</button>
     </form>
     </div>
-</body>
-</html>
-<!-- <jsp:include page="/WEB-INF/views/layout/footer.jsp" /> -->
+<%@ include file="layout/footer.jsp" %>

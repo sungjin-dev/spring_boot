@@ -36,5 +36,4 @@
         <button type="submit" class="btn btn-primary">회원가입</button>
     </form:form>
 </div>
-</body>
-</html>
+<%@ include file="layout/footer.jsp" %>

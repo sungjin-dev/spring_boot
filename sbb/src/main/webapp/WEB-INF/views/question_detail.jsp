@@ -5,7 +5,7 @@
 <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 
 
-<jsp:include page="/WEB-INF/views/layout/header.jsp" />
+<%@ include file="layout/header.jsp" %>
 
 <div class="container my-3">
 
@@ -14,14 +14,13 @@
 
     <div class="card my-3">
         <div class="card-body">
-            <div class="card-text" style="white-space: pre-line;">
-                <c:out value="${question.content}" /></div>
+            <div class="card-text">${commonUtil.markdown(question.content)}</div>
             
             <div class="d-flex justify-content-end">       
                 <c:if test="${question.modifyDate != null}">
                     <div class="badge bg-light text-dark p-2 text-start mx-3">
                         <div class="mb-2">modified at</div>      
-                        <div><c:out value="${question.modifyDate}" /></div>
+                        <div>${commonUtil.format(question.modifyDate)}</div>
                     </div>
                 </c:if>    
             <div class="badge bg-light text-dark p-2 text-start">
@@ -30,10 +29,15 @@
                         <c:out value="${question.author.username}"/>
                     </c:if>
                 </div>
-                <div>${question.createDate}</div>
+                <div>${commonUtil.format(question.createDate)}</div>
             </div>
         </div>
         <div class="my-3">
+
+            <a href="javascript:void(0);" class="recommend btn btn-sm btn-outline-secondary" data-uri="${ctx}/question/vote/${question.id}">
+                추천 <span class="badge rounded-pill bg-success">${fn:length(question.voter)}</span>
+            </a>
+
             <c:if test="${pageContext.request.userPrincipal != null and question.author != null 
                 and pageContext.request.userPrincipal.name == question.author.username}">
                 <a href="${ctx}/question/modify/${question.id}" class="btn btn-sm btn-outline-secondary">
@@ -47,18 +51,16 @@
 
         <div>
             <c:forEach var="answer" items="${question.answerList}">
-                
+            <a id="answer_${answer.id}"></a>    
             <div class="card my-3">
                 <div class="card-body">
-                     <div class="card-text" style="white-space:pre-line;">
-                        <c:out value="${answer.content}" />
-                     </div> 
+                     <div class="card-text">${commonUtil.markdown(answer.content)}</div>
                      <div class="d-flex justify-content-end">
                         
                         <c:if test="${answer.modifyDate != null}">
                             <div class="badge bg-light text-dark p-2 text-start mx-3">
                                 <div class="mb-2">modified at</div>
-                                <div>${answer.modifyDate}</div>
+                                <div>${commonUtil.format(answer.modifyDate)}</div>
                             </div>
                         </c:if>
                         <div class="badge bg-light text-dark p-2 text-start">
@@ -67,10 +69,15 @@
                                     <c:out value="${answer.author.username}" />
                                 </c:if>
                             </div>
-                            <div>${answer.createDate}</div>
+                            <div>${commonUtil.format(answer.createDate)}</div>
                         </div>
                      </div> 
                      <div class="my-3">
+
+                        <a href="javascript:void(0);" class="recommend btn btn-sm btn-outline-secondary" data-uri="${ctx}/answer/vote/${answer.id}">
+                                추천<span class="badge rounded-pill bg-success">${fn:length(answer.voter)}</span>
+                        </a>
+
                         <c:if test="${pageContext.request.userPrincipal != null and answer.author != null
                                                 and
                                     pageContext.request.userPrincipal.name == 
@@ -111,6 +118,14 @@
         };
     })
     });
+    const recommend_elements = document.getElementsByClassName("recommend");
+    Array.from(recommend_elements).forEach(function(element) {
+    element.addEventListener('click', function() {
+        if (confirm("정말로 추천하시겠습니끼?")) {
+            location.href = this.dataset.uri;
+        };
+    })
+    });
     </script>
 
-   <jsp:include page="/WEB-INF/views/layout/footer.jsp" />
+  <%@ include file="layout/footer.jsp" %>

@@ -3,7 +3,7 @@
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
-    <jsp:include page="/WEB-INF/views/layout/header.jsp" />
+   <%@ include file="layout/header.jsp" %>
 
     <div class = "container">
         <h5 class="my-3 border-bottom pb-2">질문 등록</h5>
@@ -25,5 +25,5 @@
 
             </form:form>
     </div>
-    <jsp:include page="/WEB-INF/views/layout/footer.jsp" />
+<%@ include file="layout/footer.jsp" %>
 

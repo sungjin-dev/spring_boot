@@ -58,8 +58,8 @@ public class ReviewController {
             return "product_detail";
         }
         
-        this.reviewService.create(product, reviewForm.getContent(), siteUser);
-        return String.format("redirect:/product/detail/%s", id);
+        Review review = this.reviewService.create(product, reviewForm.getContent(), siteUser);
+        return String.format("redirect:/product/detail/%s#review_%s", review.getProduct().getId(), review.getId());
     }
     
     @PreAuthorize("isAuthenticated()")
@@ -75,7 +75,7 @@ public class ReviewController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "수정권한이 없습니다.");
         }
         this.reviewService.modify(review, reviewForm.getContent());
-        return String.format("redirect:/product/detail/%s", review.getProduct().getId());                  
+        return String.format("redirect:/product/detail/%s#review_%s", review.getProduct().getId(), review.getId());                  
     }
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/delete/{id}")
@@ -87,6 +87,15 @@ public class ReviewController {
         this.reviewService.delete(review);
         return String.format("redirect:/product/detail/%s", review.getProduct().getId());
     }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/vote/{id}")
+    public String voteReview(Principal principal, @PathVariable("id") Integer id) {
+        Review review = this.reviewService.getReview(id);
+        SiteUser siteUser = this.siteUserService.getUser(principal.getName());
+        this.reviewService.vote(review, siteUser);
+        return String.format("redirect:/product/detail/%s#review_%s", review.getProduct().getId(), review.getId());
+    } 
        
 }
      
