@@ -5,8 +5,8 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 
-import com.mysite.bookshop.goods_detail.GoodsDetail;
 import com.mysite.bookshop.member.SiteUser;
+import com.mysite.bookshop.review.Review;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -15,6 +15,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
@@ -82,8 +83,13 @@ public class Goods {
     
     @OneToMany(mappedBy = "goods", cascade = CascadeType.REMOVE)
     
-    private List<GoodsDetail> goodsDetailList;
+    private List<Review> reviewList;
+
+    @ManyToOne
+    private SiteUser author;
 
     @ManyToMany
     Set<SiteUser> voter;
 }
+
+// private List<Review> reviewList;

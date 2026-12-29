@@ -54,7 +54,7 @@
                 <input type="text" name="goods_isbn" id="goods_isbn" value="${goodsForm.goods_isbn}" class="form-control" />
             </div>   
             <div class="mb-3">
-                <label for="goods_delivery_price" class="form-label">배달 가격</label> 
+                <label for="goods_delivery_price" class="form-label">배달요금</label> 
                 <input type="text" name="goods_delivery_price" id="goods_delivery_price" value="${goodsForm.goods_delivery_price}" class="form-control" />
             </div>   
             <div class="mb-3">

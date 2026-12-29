@@ -52,11 +52,11 @@ public class ReviewController {
 
         if(bindingResult.hasErrors()){
             model.addAttribute("Goods", Goods);
-            return "Goods_detail";
+            return "goods_detail";
         }
         
         Review review = this.reviewService.create(Goods, reviewForm.getContent(), siteUser);
-        return String.format("redirect:/Goods/detail/%s#review_%s", review.getGoods().getId(), review.getId());
+        return String.format("redirect:/goods/detail/%s#review_%s", review.getGoods().getId(), review.getId());
     }
     
     @PreAuthorize("isAuthenticated()")
@@ -84,14 +84,14 @@ public class ReviewController {
         this.reviewService.delete(review);
         return String.format("redirect:/Goods/detail/%s", review.getGoods().getId());
     }
-
+    
     @PreAuthorize("isAuthenticated()")
     @GetMapping("/vote/{id}")
     public String voteReview(Principal principal, @PathVariable("id") Integer id) {
         Review review = this.reviewService.getReview(id);
         SiteUser siteUser = this.userService.getUser(principal.getName());
         this.reviewService.vote(review, siteUser);
-        return String.format("redirect:/Goods/detail/%s#review_%s", review.getGoods().getId(), review.getId());
+        return String.format("redirect:/goods/detail/%s#review_%s", review.getGoods().getId(), review.getId());
     } 
        
 }

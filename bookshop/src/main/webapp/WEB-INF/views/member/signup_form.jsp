@@ -39,7 +39,8 @@ pageEncoding="UTF-8" %>
     </div>
     <div class="mb-3">
         <label for="memberGender" class="form-label">성별</label>
-        <form:input path="memberGender" cssClass="form-control" />
+        <form:radiobutton path="memberGender" value="남성" />남성
+        <form:radiobutton path="memberGender" value="여성" />여성
     </div>
     <div class="mb-3">
         <label for="phoneNo" class="form-label">휴대폰 번호</label>

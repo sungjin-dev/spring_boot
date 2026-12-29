@@ -15,7 +15,7 @@
         </c:if>
         <div class="mb-3">
             <label for="memberId" class="form-label">사용자ID</label>
-            <input type="text" name="memberId" id="memberId" class="form-control">
+            <input type="text" name="username" id="memberId" class="form-control">
         </div>
         <div class="mb-3">
             <label for="password" class="form-label">비밀번호</label>

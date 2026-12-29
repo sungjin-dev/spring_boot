@@ -3,6 +3,7 @@ package com.mysite.bookshop.goods;
 import java.security.Principal;
 
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -12,9 +13,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.mysite.bookshop.member.SiteUser;
 import com.mysite.bookshop.member.UserService;
+import com.mysite.bookshop.review.ReviewForm;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -44,7 +47,7 @@ public class GoodsController {
         return  "goods/goods_list";
 
     }
-
+    
     @PreAuthorize("isAuthenticated()")
     @PostMapping("/create")
     public String createGoods(@Valid GoodsForm goodsForm, BindingResult bindingResult) {
@@ -61,6 +64,34 @@ public class GoodsController {
     }
 
     @PreAuthorize("isAuthenticated()")
+    @GetMapping("modify/{id}")
+    public String GoodsModify(GoodsForm goodsForm, @PathVariable("id") Integer id, Principal principal){
+        Goods goods = this.goodsService.getGoods(id);
+        if (!goods.getAuthor().getMemberId().equals(principal.getName())){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "수정권한이 없습니다.");
+        }
+
+        goodsForm.setGoods_sort(goods.getGoods_sort());
+        return "goods/goods_form";
+    
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("modify/{id}")
+    public String goodsModify(@PathVariable("id") Integer id, 
+                          @Valid GoodsForm goodsForm, BindingResult bindingResult, Principal principal){
+
+        if(bindingResult.hasErrors()) {
+            return "product_form";
+        }
+        Goods goods = this.goodsService.getGoods(id);
+        if (!goods.getAuthor().getMemberId().equals(principal.getName())){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "수정권한이 없습니다.");
+        }
+
+        this.goodsService.modify(goods, goodsForm.getGoods_sort(), )
+        return String.format("redirect:goods/goods/detail/%s", id);
+    }
+
+    @PreAuthorize("isAuthenticated()")
     @GetMapping("/vote/{id}")
     public String voteProduct(Principal principal, @PathVariable("id") Integer id) {
         Goods goods = this.goodsService.getGoods(id);
@@ -69,7 +100,12 @@ public class GoodsController {
         return String.format("redirect:/goods/detail/%s", id);
     } 
 
-    
+    @GetMapping("/detail/{id}")
+    public String detail(Model model, @PathVariable("id") Integer id, ReviewForm reviewForm) {
+        Goods goods = this.goodsService.getGoods(id);
+        model.addAttribute("goods", goods);
+        return "goods/goods_detail";
+    }
         
 }
     

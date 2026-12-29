@@ -49,8 +49,7 @@ public class ProductController {
                                     /* ReviewForm reviewForm = new ReviewForm();
                                     model.addAttribute("reviewForm", reviewForm); */
     @GetMapping("/detail/{id}")
-    public String detail(Model model, @PathVariable("id") Integer id, ReviewForm reviewForm
-) {
+    public String detail(Model model, @PathVariable("id") Integer id, ReviewForm reviewForm) {
         Product product = this.productService.getProduct(id);
         model.addAttribute("product", product);
         return "product_detail";

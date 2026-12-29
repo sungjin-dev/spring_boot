@@ -21,7 +21,7 @@ public class Cart {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id; 
 
-    private Integer goods_qty;
+    private Integer goodsQty;
 
     private LocalDateTime createDate;
 
@@ -29,6 +29,6 @@ public class Cart {
     private Goods goods;
 
     @ManyToOne
-    private SiteUser customoer;
+    private SiteUser customer;
 
 }

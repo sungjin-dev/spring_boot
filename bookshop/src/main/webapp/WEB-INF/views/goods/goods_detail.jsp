@@ -4,17 +4,89 @@
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form" %>
 <%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 
-<jsp:include page="/WEB-INF/views/layout/header.jsp" />
+<%@ include file="../layout/header.jsp" %>
+
   <div class="container my-3">
     
     <h2 class="border-bottom py-2"><c:out value="${goods.goods_title}"/></h2>
-    <p>종류: ${goods.goods_sort}</p>
-    <p>저자: ${goods.goods_writer}</p>
-    <p>출판사: ${goods.goods_publisher}</p>
-    <p>판매가격: ${goods.goods_sales_price}</p>
-    <p>상품포인트: ${goods.goods_point}</p>
-    <p>출판일: ${goods.publishedDate}</p>
-    <p>설명: ${goods.description}</p>
+    <table>
+  <thead>
+    <tr>
+      <th>항목</th>
+      <th>내용</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>종류</th>
+      <td>${goods.goods_sort}</td>
+    </tr>
+    <tr>
+      <th>저자</th>
+      <td>${goods.goods_writer}</td>
+    </tr>
+    <tr>
+      <th>출판사</th>
+      <td>${goods.goods_publisher}</td>
+    </tr>
+    <tr>
+      <th>판매가격</th>
+      <td>${goods.goods_sales_price}</td>
+    </tr>
+    <tr>
+      <th>상품포인트</th>
+      <td>${goods.goods_point}</td>
+    </tr>
+    <tr>
+      <th>출판일</th>
+      <td>${goods.publishedDate}</td>
+    </tr>
+    <tr>
+      <th>총페이지 수</th>
+      <td>${goods.goods_total_page}</td>
+    </tr>
+    <tr>
+      <th>식별번호</th>
+      <td>${goods.goods_isbn}</td>
+    </tr>
+    <tr>
+      <th>배달요금</th>
+      <td>${goods.goods_delivery_price}</td>
+    </tr>
+    <tr>
+      <th>운송날짜</th>
+      <td>${goods.goods_delivery_date}</td>
+    </tr>
+    <tr>
+      <th>분류</th>
+      <td>${goods.goods_status}</td>
+    </tr>
+    <tr>
+      <th>책소개</th>
+      <td>${goods.goods_intro}</td>
+    </tr>
+    <tr>
+      <th>저자 소개</th>
+      <td>${goods.goods_writer_intro}</td>
+    </tr>
+    <tr>
+      <th>출판사평</th>
+      <td>${goods.goods_publisher_comment}</td>
+    </tr>
+    <tr>
+      <th>추천사</th>
+      <td>${goods.goods_recommendation}</td>
+    </tr>
+    <tr>
+      <th>목차</th>
+      <td>${goods.goods_contents_order}</td>
+    </tr>
+    <tr>
+      <th>입고일</th>
+      <td>${goods.goods_entered_date}</td>
+    </tr>
+  </tbody>
+</table>
     
     <div class="d-flex justify-content-end">
             <c:if test="${goods.modifyDate != null}">
@@ -25,8 +97,8 @@
             </c:if>
             <div class="badge bg-light text-dark p-2 text-start">
                 <div class="mb-2">
-                    <c:if test="${goods.customer != null}">
-                        <c:out value="${goods.customer.memberId}" />
+                    <c:if test="${goods.author != null}">
+                        <c:out value="${goods.author.memberId}" />
                     </c:if>
                 </div>
                 <div>${commonUtil.format(goods.createDate)}</div> 
@@ -40,8 +112,8 @@
             추천<span class="badge rounded-pill bg-success">${fn:length(goods.voter)}</span>
         </a>
 
-        <c:if test="${pageContext.request.userPrincipal !=null and goods.customer != null
-                        and pageContext.request.userPrincipal.name == goods.customer.memberId}">
+        <c:if test="${pageContext.request.userPrincipal !=null and goods.author != null
+                        and pageContext.request.userPrincipal.name == goods.author.memberId}">
             <a href="${ctx}/goods/modify/${goods.id}" class="btn btn-sm btn-outline-secondary">상품 수정</a>
             <a href="javascript:void(0);" data-uri="${ctx}/goods/delete/${goods.id}" class="delete btn btn-sm btn-outline-secondary">삭제</a>
         </c:if>      
@@ -70,8 +142,8 @@
             </c:if>
             <div class="badge bg-light text-dark p-2 text-start">
                 <div class="mb-2">
-                    <c:if test="${review.customer != null}">
-                        <c:out value="${review.customer.memberId}" />
+                    <c:if test="${review.author != null}">
+                        <c:out value="${review.author.memberId}" />
                     </c:if>
                 </div>
                 <div>${commonUtil.format(review.createDate)}</div>
@@ -84,9 +156,9 @@
                 추천<span class="badge rounded-pill bg-success">${fn:length(review.voter)}</span>
             </a>
 
-            <c:if test="${pageContext.request.userPrincipal != null and review.customer != null
+            <c:if test="${pageContext.request.userPrincipal != null and review.author != null
                         and 
-                    pageContext.request.userPrincipal.name == review.customer.memberId}">
+                    pageContext.request.userPrincipal.name == review.author.memberId}">
                     <a href="${ctx}/review/modify/${review.id}" class="btn btn-sm btn-outline-secondary">수정</a>
                     <a href="javascript:void(0)" data-uri="${ctx}/review/delete/${review.id}" class="delete btn btn-sm btn-outline-secondary">삭제</a>
             </c:if>
@@ -105,13 +177,13 @@
         </jsp:include>
 
         <label for="content" class="form-label">리뷰 등록</label>
-        <sec:customerize access="isAnonymous()">
+        <sec:authorize access="isAnonymous()">
             <form:textarea path="content" disabled="true" cssClass="form-control" rows="5" />
-        </sec:customerize>
-        <sec:customerize access="isAuthenticated()">
+        </sec:authorize>
+        <sec:authorize access="isAuthenticated()">
             <form:textarea path="content" cssClass="form-control" rows="5" />
             <input type="submit" value="리뷰 등록" class="btn btn-primary">
-        </sec:customerize>
+        </sec:authorize>
     </form:form>
 </div>
   <!-- 자바스크립트 넣기 -->
@@ -134,4 +206,4 @@
     });
    </script>
    
-<%@ include file="layout/footer.jsp" %>
+<%@ include file="../layout/footer.jsp" %>
