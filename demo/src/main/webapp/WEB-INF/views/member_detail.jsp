@@ -8,7 +8,7 @@
   <div class="container my-3">
     
     <h2 class="border-bottom py-2"><c:out value="${member.username}"/></h2>
-    <p>DIO: ${member.dio}</p>
+    <p>bio: ${member.bio}</p>
     <p>이메일: ${member.email}</p>
     
     <div class="d-flex justify-content-end">
@@ -18,10 +18,6 @@
                     <div>${member.modifyDate}</div>
                 </div>
             </c:if>
-            <div class="badge bg-light text-dark p-2 text-start">
-                <div>${member.createDate}</div> 
-            </div>
-        
     </div>
 
     <div class="my-3">
