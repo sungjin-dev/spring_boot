@@ -1,6 +1,5 @@
 package com.myproject.sungjin.product;
 
-import org.aspectj.weaver.patterns.TypePatternQuestions.Question;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -10,7 +9,7 @@ import org.springframework.data.repository.query.Param;
 
 public interface ProductRepository extends JpaRepository<Product, Integer>{  // Jpa에서 상속을 받아서 메서드를 사용할 수 있게되는 듯함
     Page<Product> findAll(Pageable pageable);
-    Page<Question> findAll(Specification<Question> spec, Pageable pageable);
+    Page<Product> findAll(Specification<Product> spec, Pageable pageable);
     @Query("select "
         + "distinct p "
         + "from Product p "
