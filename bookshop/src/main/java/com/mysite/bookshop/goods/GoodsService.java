@@ -1,6 +1,5 @@
 package com.mysite.bookshop.goods;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,58 +21,59 @@ import lombok.RequiredArgsConstructor;
 public class GoodsService {
     private final GoodsRepository goodsRepository;
 
-    public void create(String goods_sort, String goods_title, String goods_writer, String goods_publisher, 
-        Long goods_price, Long goods_sales_price, Integer goods_point, LocalDate publishedDate, Integer goods_total_page, String goods_isbn, Long goods_delivery_price,
-        LocalDate goods_delivery_date, String goods_status, String goods_intro, String goods_writer_intro, String goods_publisher_comment, 
-        String goods_recommendation, String goods_contents_order, LocalDate goods_entered_date) {
+    public void create(GoodsForm goodsForm) {
+
             Goods goods = new Goods();
-            goods.setGoods_sort(goods_sort);
-            goods.setGoods_title(goods_title);
-            goods.setGoods_writer(goods_writer_intro);
-            goods.setGoods_publisher(goods_publisher_comment);
-            goods.setGoods_price(goods_price);
-            goods.setGoods_sales_price(goods_sales_price);
-            goods.setGoods_point(goods_point);
-            goods.setPublishedDate(null);
-            goods.setGoods_total_page(goods_total_page);
-            goods.setGoods_isbn(goods_isbn);
-            goods.setGoods_delivery_price(goods_delivery_price);
-            goods.setGoods_delivery_date(null);
-            goods.setGoods_status(goods_status);
-            goods.setGoods_intro(goods_intro);
-            goods.setGoods_writer_intro(goods_writer_intro);
-            goods.setGoods_publisher_comment(goods_publisher_comment);
-            goods.setGoods_recommendation(goods_recommendation);
-            goods.setGoods_contents_order(goods_contents_order);
-            goods.setGoods_entered_date(null);
+
+            goods.setGoods_sort(goodsForm.getGoods_sort());
+            goods.setGoods_title(goodsForm.getGoods_title());
+            goods.setGoods_writer(goodsForm.getGoods_writer());
+            goods.setGoods_publisher(goodsForm.getGoods_publisher());
+            goods.setGoods_price(goodsForm.getGoods_price());
+            goods.setGoods_sales_price(goodsForm.getGoods_sales_price());
+            goods.setGoods_point(goodsForm.getGoods_point());
+            goods.setPublishedDate(goodsForm.getPublishedDate());
+            goods.setGoods_total_page(goodsForm.getGoods_total_page());
+            goods.setGoods_isbn(goodsForm.getGoods_isbn());
+            goods.setGoods_delivery_price(goodsForm.getGoods_delivery_price());
+            goods.setGoods_delivery_date(goodsForm.getGoods_delivery_date());
+            goods.setGoods_status(goodsForm.getGoods_status());
+            goods.setGoods_intro(goodsForm.getGoods_intro());
+            goods.setGoods_writer_intro(goodsForm.getGoods_writer_intro());
+            goods.setGoods_publisher_comment(goodsForm.getGoods_publisher_comment());
+            goods.setGoods_recommendation(goodsForm.getGoods_recommendation());
+            goods.setGoods_contents_order(goodsForm.getGoods_contents_order());
+            goods.setGoods_entered_date(goodsForm.getGoods_entered_date());
+
             goods.setCreateDate(LocalDateTime.now());
+
             this.goodsRepository.save(goods);
         }
 
-    public void modify(Goods goods, String goods_sort, String goods_title, String goods_writer, String goods_publisher, 
-        Long goods_price, Long goods_sales_price, Integer goods_point, LocalDate publishedDate, Integer goods_total_page, String goods_isbn, Long goods_delivery_price,
-        LocalDate goods_delivery_date, String goods_status, String goods_intro, String goods_writer_intro, String goods_publisher_comment, 
-        String goods_recommendation, String goods_contents_order, LocalDate goods_entered_date) {
-            goods.setGoods_sort(goods_sort);
-            goods.setGoods_title(goods_title);
-            goods.setGoods_writer(goods_writer_intro);
-            goods.setGoods_publisher(goods_publisher_comment);
-            goods.setGoods_price(goods_price);
-            goods.setGoods_sales_price(goods_sales_price);
-            goods.setGoods_point(goods_point);
-            goods.setPublishedDate(null);
-            goods.setGoods_total_page(goods_total_page);
-            goods.setGoods_isbn(goods_isbn);
-            goods.setGoods_delivery_price(goods_delivery_price);
-            goods.setGoods_delivery_date(null);
-            goods.setGoods_status(goods_status);
-            goods.setGoods_intro(goods_intro);
-            goods.setGoods_writer_intro(goods_writer_intro);
-            goods.setGoods_publisher_comment(goods_publisher_comment);
-            goods.setGoods_recommendation(goods_recommendation);
-            goods.setGoods_contents_order(goods_contents_order);
-            goods.setGoods_entered_date(null);
+    public void modify(Goods goods, GoodsForm goodsForm) {
+
+            goods.setGoods_sort(goodsForm.getGoods_sort());
+            goods.setGoods_title(goodsForm.getGoods_title());
+            goods.setGoods_writer(goodsForm.getGoods_writer());
+            goods.setGoods_publisher(goodsForm.getGoods_publisher());
+            goods.setGoods_price(goodsForm.getGoods_price());
+            goods.setGoods_sales_price(goodsForm.getGoods_sales_price());
+            goods.setGoods_point(goodsForm.getGoods_point());
+            goods.setPublishedDate(goodsForm.getPublishedDate());
+            goods.setGoods_total_page(goodsForm.getGoods_total_page());
+            goods.setGoods_isbn(goodsForm.getGoods_isbn());
+            goods.setGoods_delivery_price(goodsForm.getGoods_delivery_price());
+            goods.setGoods_delivery_date(goodsForm.getGoods_delivery_date());
+            goods.setGoods_status(goodsForm.getGoods_status());
+            goods.setGoods_intro(goodsForm.getGoods_intro());
+            goods.setGoods_writer_intro(goodsForm.getGoods_writer_intro());
+            goods.setGoods_publisher_comment(goodsForm.getGoods_publisher_comment());
+            goods.setGoods_recommendation(goodsForm.getGoods_recommendation());
+            goods.setGoods_contents_order(goodsForm.getGoods_contents_order());
+            goods.setGoods_entered_date(goodsForm.getGoods_entered_date());
+
             goods.setModifyDate(LocalDateTime.now());
+
             this.goodsRepository.save(goods);
         }
 
@@ -92,7 +92,7 @@ public class GoodsService {
 
     public Page<Goods> getList(int page, String kw) {
         List<Sort.Order> sorts = new ArrayList<>();
-        sorts.add(Sort.Order.desc("publishedDate").nullsLast());
+        sorts.add(Sort.Order.desc("createDate").nullsLast());
         Pageable pageable = PageRequest.of(page, 10, Sort.by(sorts));
 
         return this.goodsRepository.findAllByKeyword(kw, pageable);     

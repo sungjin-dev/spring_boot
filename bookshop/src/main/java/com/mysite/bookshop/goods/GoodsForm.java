@@ -78,6 +78,8 @@ public class GoodsForm {
     @NotNull(message = "상품입고일은 반드시 입력해주세요.")
     private LocalDate goods_entered_date;
 
-    private LocalDateTime createDate;;
+    private LocalDateTime createDate;
+    
+    private LocalDateTime modifyDate;
 
 }

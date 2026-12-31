@@ -35,6 +35,17 @@ public class GoodsController {
         return "goods/goods_form";
     }
 
+    @PreAuthorize("isAuthenticated()")
+    @PostMapping("/create")
+    public String createGoods(@Valid GoodsForm goodsForm, BindingResult bindingResult) {
+        if(bindingResult.hasErrors()){
+            return "goods/goods_form";
+        }
+        
+        this.goodsService.create(goodsForm);
+        return String.format("redirect:/goods/list");
+    }
+
     @GetMapping("list")
     public String goods_list(Model model,
         @RequestParam(value = "page", defaultValue = "0") int page,
@@ -48,34 +59,41 @@ public class GoodsController {
 
     }
     
-    @PreAuthorize("isAuthenticated()")
-    @PostMapping("/create")
-    public String createGoods(@Valid GoodsForm goodsForm, BindingResult bindingResult) {
-        if(bindingResult.hasErrors()){
-            return "goods/goods_form";
-        }
-        
-        this.goodsService.create(goodsForm.getGoods_sort(), goodsForm.getGoods_title(), goodsForm.getGoods_writer(),
-        goodsForm.getGoods_publisher(), goodsForm.getGoods_price(), goodsForm.getGoods_sales_price(), goodsForm.getGoods_point(),
-        goodsForm.getPublishedDate(), goodsForm.getGoods_total_page(), goodsForm.getGoods_isbn(), goodsForm.getGoods_delivery_price(),
-        goodsForm.getGoods_delivery_date(), goodsForm.getGoods_status(), goodsForm.getGoods_intro(), goodsForm.getGoods_writer_intro(),
-        goodsForm.getGoods_publisher_comment(), goodsForm.getGoods_recommendation(), goodsForm.getGoods_contents_order(), goodsForm.getGoods_entered_date());
-        return String.format("redirect:/goods/list");
-    }
 
     @PreAuthorize("isAuthenticated()")
     @GetMapping("modify/{id}")
-    public String GoodsModify(GoodsForm goodsForm, @PathVariable("id") Integer id, Principal principal){
+    public String goodsModify(GoodsForm goodsForm, @PathVariable("id") Integer id, Principal principal){
+        
         Goods goods = this.goodsService.getGoods(id);
+
         if (!goods.getAuthor().getMemberId().equals(principal.getName())){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "수정권한이 없습니다.");
         }
 
         goodsForm.setGoods_sort(goods.getGoods_sort());
+        goodsForm.setGoods_title(goods.getGoods_title());
+        goodsForm.setGoods_writer(goods.getGoods_writer());
+        goodsForm.setGoods_publisher(goods.getGoods_publisher());
+        goodsForm.setGoods_price(goods.getGoods_price());
+        goodsForm.setGoods_sales_price(goods.getGoods_sales_price());
+        goodsForm.setGoods_point(goods.getGoods_point());
+        goodsForm.setPublishedDate(goods.getPublishedDate());
+        goodsForm.setGoods_total_page(goods.getGoods_total_page());
+        goodsForm.setGoods_isbn(goods.getGoods_isbn());
+        goodsForm.setGoods_delivery_price(goods.getGoods_delivery_price());
+        goodsForm.setGoods_delivery_date(goods.getGoods_delivery_date());
+        goodsForm.setGoods_status(goods.getGoods_status());
+        goodsForm.setGoods_writer_intro(goods.getGoods_writer_intro());
+        goodsForm.setGoods_publisher_comment(goods.getGoods_publisher_comment());
+        goodsForm.setGoods_recommendation(goods.getGoods_recommendation());
+        goodsForm.setGoods_contents_order(goods.getGoods_contents_order());
+        goodsForm.setGoods_entered_date(goods.getGoods_entered_date());
+
         return "goods/goods_form";
-    
+    }
+
     @PreAuthorize("isAuthenticated()")
-    @GetMapping("modify/{id}")
+    @PostMapping("modify/{id}")
     public String goodsModify(@PathVariable("id") Integer id, 
                           @Valid GoodsForm goodsForm, BindingResult bindingResult, Principal principal){
 
@@ -87,7 +105,7 @@ public class GoodsController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "수정권한이 없습니다.");
         }
 
-        this.goodsService.modify(goods, goodsForm.getGoods_sort(), )
+        this.goodsService.modify(goods, goodsForm);
         return String.format("redirect:goods/goods/detail/%s", id);
     }
 

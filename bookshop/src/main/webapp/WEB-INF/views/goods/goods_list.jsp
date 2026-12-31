@@ -28,6 +28,7 @@
                     <th>저자</th>
                     <th>출판사</th>
                     <th>출판일</th>
+                    <th>장바구니</th>
                 </tr>
             </thead>
             <tbody>
@@ -43,6 +44,7 @@
                         <td>${goods.goods_writer}</td>
                         <td>${goods.goods_publisher}</td>
                         <td>${commonUtil.format(goods.publishedDate)}</td>
+                        <td><a href="${ctx}/cart/create/${goods.id}">Go!</a></td>
                     </tr>
                 </c:forEach>
             </tbody>

@@ -56,20 +56,6 @@ public class ProductController {
     }
 
     @PreAuthorize("isAuthenticated()")
-    @GetMapping("/modify/{id}")
-    public String ProductModify(ProductForm productForm, @PathVariable("id") Integer id, Principal principal) {
-        Product product = this.productService.getProduct(id);
-        if (!product.getAuthor().getUsername().equals(principal.getName())) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "수정권한이 없습니다.");
-        }
-
-        productForm.setProductName(product.getProductName());
-        productForm.setPrice(product.getPrice());
-        productForm.setDescription(product.getDescription());
-        return "product_form";
-    }
-
-    @PreAuthorize("isAuthenticated()")
     @GetMapping("/delete/{id}")
     public String productDelete(Principal principal, @PathVariable("id") Integer id) {
         Product product = this.productService.getProduct(id);
@@ -91,6 +77,23 @@ public class ProductController {
     this.productService.create(productForm.getProductName(), productForm.getPrice(), productForm.getDescription(), siteUser);
     return String.format("redirect:/product/list");
     }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/modify/{id}")
+    public String ProductModify(ProductForm productForm, @PathVariable("id") Integer id, Principal principal) {
+        
+        Product product = this.productService.getProduct(id);
+        
+        if (!product.getAuthor().getUsername().equals(principal.getName())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "수정권한이 없습니다.");
+        }
+
+        productForm.setProductName(product.getProductName());
+        productForm.setPrice(product.getPrice());
+        productForm.setDescription(product.getDescription());
+        return "product_form";
+    }
+
 
     @PreAuthorize("isAuthenticated()")
     @PostMapping("/modify/{id}")

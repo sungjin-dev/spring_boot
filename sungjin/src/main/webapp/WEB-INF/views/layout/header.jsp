@@ -11,4 +11,4 @@
 </head>
 <body>
      <!-- 네비게이션바 -->
-    <%@ include file="../navbar.jsp" %>
+    <%@ include file="navbar.jsp" %>
