@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.example.demo.dto.ComtCreateDto;
 import com.example.demo.dto.MemberCreateDto;
 import com.example.demo.dto.MemberUpdateDto;
 import com.example.demo.entity.Member;
@@ -99,7 +101,7 @@ public class MemberController {
     }
 
     @GetMapping("/detail/{id}")
-    public String detail(Model model, @PathVariable("id") Integer id) {
+    public String detail(Model model, @PathVariable("id") Integer id, ComtCreateDto comtCreateDto) {
         Member member = this.memberService.getMember(id);
         model.addAttribute("member", member);
         return "member_detail";
